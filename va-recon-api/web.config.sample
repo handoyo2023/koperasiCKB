@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <location path="." inheritInChildApplications="false">
+    <system.webServer>
+      <handlers>
+        <add name="aspNetCore" path="*" verb="*" modules="AspNetCoreModuleV2" resourceType="Unspecified" />
+      </handlers>
+      <aspNetCore processPath="dotnet" arguments=".\VaRecon.Api.dll" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="inprocess">
+        <environmentVariables>
+          <environmentVariable name="ConnectionStrings__SqlServer" value="Server=jkv00dev01;Database=master;TrustServerCertificate=True;Encrypt=False;User Id=SET_USER;Password=SET_PASSWORD" />
+          <environmentVariable name="VaRecon__ApiKey" value="SET_INTERNAL_API_KEY" />
+          <environmentVariable name="VaRecon__DefaultDryRun" value="true" />
+          <environmentVariable name="VaRecon__AllowWrites" value="false" />
+          <environmentVariable name="VaRecon__MutasiAmountColumn" value="" />
+          <!-- Default dev jkv00dev01 memakai database lokal, bukan linked server production. -->
+          <environmentVariable name="VaRecon__Tables__Mutasi" value="FMS.dbo.Mutasi" />
+        </environmentVariables>
+      </aspNetCore>
+    </system.webServer>
+  </location>
+</configuration>

@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #071437;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(27, 132, 255, 0.14), transparent 34rem),
+    radial-gradient(circle at top right, rgba(16, 185, 129, 0.1), transparent 28rem),
+    #f5f7fb;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(27, 132, 255, 0.22);
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #1b84ff;
+  box-shadow: 0 0 0 3px rgba(27, 132, 255, 0.12);
+  outline: none;
+}
+
+@layer components {
+  .kt-page {
+    background:
+      linear-gradient(135deg, rgba(239, 246, 255, 0.9), rgba(255, 255, 255, 0.72) 42%, rgba(236, 253, 245, 0.55)),
+      #f5f7fb;
+    @apply text-ink;
+  }
+
+  .kt-card {
+    @apply rounded-md border border-white/80 bg-white/95 shadow-card backdrop-blur;
+  }
+
+  .kt-card-hover {
+    @apply rounded-md border border-white/80 bg-white/95 shadow-card backdrop-blur hover:-translate-y-1 hover:border-blue-100 hover:shadow-float;
+  }
+
+  .kt-badge {
+    @apply inline-flex items-center rounded-md px-2 py-1 text-xs font-semibold;
+  }
+
+  .kt-input {
+    @apply rounded-md border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted;
+  }
+
+  .kt-icon-box {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-md bg-blue-50 text-brand-blue shadow-sm;
+  }
+
+  .soft-glow {
+    box-shadow: 0 18px 48px rgba(27, 132, 255, 0.18);
+  }
+
+  .motion-rise {
+    animation: motion-rise 520ms ease both;
+  }
+
+  .motion-fade {
+    animation: motion-fade 420ms ease both;
+  }
+
+  .motion-pulse-soft {
+    animation: motion-pulse-soft 2.8s ease-in-out infinite;
+  }
+}
+
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-pulse-soft {
+  0%,
+  100% {
+    box-shadow: 0 14px 34px rgba(27, 132, 255, 0.12);
+  }
+
+  50% {
+    box-shadow: 0 18px 46px rgba(16, 185, 129, 0.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .admin-shell {
+    font-size: 13px;
+  }
+
+  .admin-shell .text-sm {
+    font-size: 0.8rem;
+    line-height: 1.15rem;
+  }
+
+  .admin-shell .text-xl {
+    font-size: 1.08rem;
+    line-height: 1.45rem;
+  }
+
+  .admin-shell .text-2xl {
+    font-size: 1.3rem;
+    line-height: 1.65rem;
+  }
+
+  .admin-shell .text-3xl {
+    font-size: 1.65rem;
+    line-height: 2rem;
+  }
+
+  .admin-shell .kt-card.p-6,
+  .admin-shell .kt-card-hover.p-6 {
+    padding: 1.1rem;
+  }
+}

@@ -1,0 +1,78 @@
+import { expect, test } from '@playwright/test'
+
+const uniqueName = `Produk Test Playwright ${Date.now()}`
+const editedName = `${uniqueName} Edit`
+const uniqueSection = `Section Test ${Date.now()}`
+const uploadFile = '../docs/6e01f90e-942c-47ff-b032-c96ed2e527c5.jfif'
+
+test('admin dapat mengelola semua menu CMS dan produk tersimpan ke MySQL', async ({ page }) => {
+  await page.goto('/admin')
+  await expect(page).toHaveURL(/\/login/)
+  await page.getByLabel('Email').fill('admin@ckb.local')
+  await page.getByLabel('Password').fill('admin123')
+  await page.getByRole('button', { name: 'Login' }).click()
+  await expect(page).toHaveURL(/\/admin/)
+  await expect(page.getByText(/API aktif: ckbweb|Mode offline/)).toBeVisible()
+  await expect(page.getByText('Kelola konten website dan katalog produk')).toBeVisible()
+  await page.getByRole('link', { name: 'Edit Konten' }).click()
+  await expect(page).toHaveURL(/\/admin\/cms/)
+
+  await page.getByRole('button', { name: /Home/ }).click()
+  await page.getByLabel('Upload gambar konten').setInputFiles(uploadFile)
+  await expect(page.getByText('Gambar konten berhasil diupload:')).toBeVisible()
+  await page.getByLabel('Judul section').fill('Koperasi CKB siap melayani anggota')
+  await page.getByLabel('Ringkasan').fill('Konten hero berhasil diperbarui dari panel CMS dan disimpan melalui API.')
+  await page.getByRole('button', { name: 'Simpan Draft' }).click()
+  await expect(page.getByText('Konten berhasil disimpan ke MySQL.')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Section' }).click()
+  await page.getByLabel('Halaman').fill('Playwright')
+  await page.getByLabel('Nama section').fill(uniqueSection)
+  await page.getByLabel('Judul section').fill('Konten baru dari Playwright')
+  await page.getByLabel('Ringkasan').fill('Section ini dibuat untuk memastikan CRUD CMS berjalan.')
+  await page.getByRole('button', { name: 'Tambah Konten' }).click()
+  await expect(page.getByText('Konten baru berhasil ditambahkan ke MySQL.')).toBeVisible()
+  await expect(page.getByRole('button', { name: new RegExp(uniqueSection) })).toBeVisible()
+  await page.getByRole('button', { name: 'Hapus' }).click()
+  await expect(page.getByText('Konten berhasil dihapus dari MySQL.')).toBeVisible()
+  await expect(page.getByRole('button', { name: new RegExp(uniqueSection) })).not.toBeVisible()
+
+  await page.goto('/admin/produk')
+  await page.getByLabel('SKU').fill(`PW-${Date.now()}`)
+  await page.getByLabel('Nama produk').fill(uniqueName)
+  await page.getByLabel('Kategori').selectOption({ label: 'Buah Segar' })
+  await page.getByLabel('Status').selectOption('Tayang')
+  await page.getByLabel('Harga').fill('123000')
+  await page.getByLabel('Stok', { exact: true }).fill('7')
+  await page.getByLabel('Stok minimum').fill('3')
+  await page.getByLabel('Satuan').fill('paket')
+  await page.getByLabel('Deskripsi').fill('Produk ini dibuat otomatis oleh Playwright untuk verifikasi end-to-end.')
+  await page.getByLabel('Upload gambar produk').setInputFiles(uploadFile)
+  await expect(page.getByText('Gambar produk berhasil diupload:')).toBeVisible()
+  await expect(page.getByPlaceholder('/uploads/produk.jpg')).toHaveValue(/\/uploads\/ckb-.*\.jfif/)
+  await page.getByRole('button', { name: 'Tambah Produk' }).click()
+  await expect(page.getByText('Produk berhasil disimpan ke MySQL.')).toBeVisible()
+  await expect(page.getByTestId(/^product-row-/).filter({ hasText: uniqueName }).first()).toBeVisible()
+
+  await page.getByLabel('Cari produk').fill(uniqueName)
+  let productRow = page.getByTestId(/^product-row-/).filter({ hasText: uniqueName }).first()
+  await productRow.getByRole('button', { name: 'Edit produk' }).click()
+  await page.getByLabel('Nama produk').fill(editedName)
+  await page.getByLabel('Stok', { exact: true }).fill('9')
+  await page.getByRole('button', { name: 'Update Produk' }).click()
+  await expect(page.getByText('Produk berhasil diperbarui di MySQL.')).toBeVisible()
+  await expect(page.getByTestId(/^product-row-/).filter({ hasText: editedName }).first()).toBeVisible()
+
+  await page.goto('/produk')
+  const publicProductCard = page.locator('article').filter({ hasText: editedName }).first()
+  await expect(publicProductCard).toBeVisible()
+  await expect(publicProductCard.getByText('Rp 123.000')).toBeVisible()
+  await expect(publicProductCard.getByText('Stok 9 paket')).toBeVisible()
+
+  await page.goto('/admin/produk')
+  await page.getByLabel('Cari produk').fill(editedName)
+  productRow = page.getByTestId(/^product-row-/).filter({ hasText: editedName }).first()
+  await productRow.getByRole('button', { name: 'Hapus produk' }).click()
+  await expect(page.getByText('Produk berhasil dinonaktifkan dari katalog.')).toBeVisible()
+  await expect(page.getByTestId(/^product-row-/).filter({ hasText: editedName })).toHaveCount(0)
+})

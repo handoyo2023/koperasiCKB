@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Manual Penggunaan Modul Lembur Outsource</title>
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+  <section class="page cover">
+    <p class="eyebrow">Koperasi CKB - Panduan Pengguna</p>
+    <h1>Manual Modul Absensi dan Lembur Outsource</h1>
+    <p class="lead">Petunjuk dari upload raw attendance, validasi, koreksi, approval, generate lembur, sampai mencetak report yang mengikuti hasil review Excel.</p>
+    <div class="meta">
+      <strong>Untuk admin operasional, reviewer, dan approver</strong>
+      Contoh layar: data Mei 2026<br>
+      Versi manual: 14 Juli 2026
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>1. Gambaran Singkat</h2><small>Halaman 2</small></div>
+    <div class="grid-2">
+      <div class="card soft"><h3>Apa yang dilakukan modul?</h3><p>Modul menyimpan raw attendance tanpa mengubah sumber, mencatat koreksi beserta bukti, meminta approval, menghitung lembur, dan menyiapkan report pembanding Excel.</p></div>
+      <div class="card warning"><h3>Apa yang tidak boleh dilakukan?</h3><p>Jangan menebak missing IN/OUT, jangan menyamakan nama hanya karena mirip, dan jangan mengubah angka CAR/CKB tanpa keputusan user yang berwenang.</p></div>
+    </div>
+    <h3>Workflow penggunaan</h3>
+    <div class="workflow">
+      <div class="flow-item"><span>LANGKAH 1</span>Siapkan master tenaga, aturan, dan hari libur</div>
+      <div class="flow-item"><span>LANGKAH 2</span>Upload file absensi untuk periode kerja</div>
+      <div class="flow-item"><span>LANGKAH 3</span>Sistem pisahkan data lengkap dan exception</div>
+      <div class="flow-item"><span>LANGKAH 4</span>Revisi exception berdasarkan bukti</div>
+      <div class="flow-item"><span>LANGKAH 5</span>Review kandidat lembur dan approve/reject</div>
+      <div class="flow-item"><span>LANGKAH 6</span>Generate hanya data yang approved</div>
+      <div class="flow-item"><span>LANGKAH 7</span>Bandingkan hasil dengan golden report</div>
+      <div class="flow-item"><span>LANGKAH 8</span>Print dan arsipkan hasil</div>
+    </div>
+    <div class="callout warning"><strong>Status implementasi saat manual ini dibuat:</strong> upload, staging, koreksi, approval koreksi, dan generate dari koreksi approved sudah tersedia. Raw punch berstatus complete belum otomatis diubah menjadi kandidat lembur berdasarkan jam kerja/shift. Karena itu belum boleh memakai konsep Approve Semua untuk seluruh raw attendance.</div>
+    <h3>Pembagian peran</h3>
+    <table>
+      <thead><tr><th>Peran</th><th>Tugas utama</th><th>Tidak boleh</th></tr></thead>
+      <tbody>
+        <tr><td>Admin operasional</td><td>Memilih periode, mencari exception, memasukkan koreksi dan bukti.</td><td>Menyetujui data sendiri tanpa kewenangan.</td></tr>
+        <tr><td>Reviewer / approver</td><td>Mengecek bukti, actual hours, paid hours, dan alasan override.</td><td>Approve jika bukti atau identitas belum jelas.</td></tr>
+        <tr><td>Admin laporan</td><td>Generate, membandingkan selisih, mencetak, dan mengarsipkan report.</td><td>Menganggap golden snapshot sebagai raw attendance.</td></tr>
+      </tbody>
+    </table>
+    <div class="page-footer"><span>Manual Modul Lembur Outsource</span><span>Workflow</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>2. Membuka Menu Absensi</h2><small>Halaman 3</small></div>
+    <div class="step"><div class="step-no">1</div><div><strong>Buka menu Outsource &gt; Absensi.</strong><p>Pastikan workspace yang tampil adalah Operasional Koperasi.</p></div></div>
+    <div class="step"><div class="step-no">2</div><div><strong>Upload file absensi XLSX/CSV/TSV.</strong><p>Pilih periode dan sheet sumber yang benar. File yang sama aman diunggah ulang karena checksum mencegah batch ganda.</p></div></div>
+    <div class="step"><div class="step-no">3</div><div><strong>Pilih Periode staging: Mei 2026.</strong><p>Periode export di bagian atas berbeda dengan periode staging. Untuk koreksi raw attendance gunakan Periode staging.</p></div></div>
+    <div class="step"><div class="step-no">4</div><div><strong>Cocokkan angka kontrol.</strong><p>Raw 1.340; Lengkap 1.165; Exception 175; Missing IN 44; Missing OUT 131; Unmapped 0.</p></div></div>
+    <div class="step"><div class="step-no">5</div><div><strong>Mulai dari Ringkasan per Karyawan.</strong><p>Cari nama atau nomor tenaga, lalu pilih Lihat Detail untuk membuka seluruh punch karyawan tersebut. Gunakan Semua Detail saat review lintas karyawan.</p></div></div>
+    <img class="screenshot" style="max-height:90mm" src="assets/01-absensi-staging-mei-2026.png" alt="Menu Absensi Outsource periode Mei 2026">
+    <p class="caption">Ilustrasi 1 - Staging dan Koreksi dengan filter Semua exception.</p>
+    <div class="callout"><strong>Tips:</strong> gunakan kolom pencarian untuk ID tenaga, nama, atau tanggal. Gunakan tombol Refresh setelah koreksi atau approval dilakukan oleh user lain.</div>
+    <div class="page-footer"><span>Manual Modul Lembur Outsource</span><span>Menu Absensi</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>3. Memahami Status</h2><small>Halaman 4</small></div>
+    <table>
+      <thead><tr><th>Status</th><th>Artinya</th><th>Tindakan user</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge green">complete</span></td><td>Raw IN dan OUT tersedia.</td><td>Tidak perlu koreksi kecuali waktunya salah. Status complete belum berarti otomatis disetujui sebagai lembur.</td></tr>
+        <tr><td><span class="badge amber">missing_in</span></td><td>Jam masuk tidak tersedia.</td><td>Cari bukti jam masuk lalu pilih Buat Koreksi.</td></tr>
+        <tr><td><span class="badge amber">missing_out</span></td><td>Jam keluar tidak tersedia.</td><td>Cari bukti jam keluar lalu pilih Buat Koreksi.</td></tr>
+        <tr><td><span class="badge red">unmapped</span></td><td>ID belum terhubung ke master tenaga.</td><td>Konfirmasi ID resmi; jangan pilih nama berdasarkan kemiripan saja.</td></tr>
+        <tr><td><span class="badge">draft</span></td><td>Koreksi sudah disimpan tetapi belum diajukan.</td><td>Lengkapi data lalu pilih Simpan &amp; Submit.</td></tr>
+        <tr><td><span class="badge amber">submitted</span></td><td>Koreksi menunggu keputusan approver.</td><td>Approver memeriksa bukti, lalu Approve atau Reject.</td></tr>
+        <tr><td><span class="badge green">approved</span></td><td>Koreksi disetujui dan boleh dipakai generate.</td><td>Masuk proses generate lembur.</td></tr>
+        <tr><td><span class="badge red">rejected</span></td><td>Koreksi ditolak dan perlu perbaikan.</td><td>Baca catatan reject, perbaiki, lalu submit ulang.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warning"><strong>Raw tidak pernah ditimpa.</strong> Nilai Raw IN dan Raw OUT tetap disimpan apa adanya. Revisi berada pada record koreksi terpisah lengkap dengan pembuat, approver, dan riwayat.</div>
+    <h3>Kapan exception dianggap selesai?</h3>
+    <div class="grid-3">
+      <div class="card soft"><strong>Identitas jelas</strong><p>ID dan nama tenaga sudah sesuai sumber resmi.</p></div>
+      <div class="card soft"><strong>Waktu jelas</strong><p>Jam revisi memiliki bukti atau persetujuan yang dapat ditelusuri.</p></div>
+      <div class="card soft"><strong>Approval selesai</strong><p>Status koreksi sudah approved, bukan hanya draft/submitted.</p></div>
+    </div>
+    <div class="page-footer"><span>Manual Modul Lembur Outsource</span><span>Arti status</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>4. Membuat Koreksi Absensi</h2><small>Halaman 5</small></div>
+    <img class="screenshot" src="assets/02-modal-koreksi-absensi.png" alt="Modal koreksi absensi">
+    <p class="caption">Ilustrasi 2 - Modal Buat Koreksi. Contoh menunjukkan missing IN, sementara Raw OUT tetap terlihat.</p>
+    <div class="page-footer"><span>Manual Modul Lembur Outsource</span><span>Modal koreksi</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>5. Cara Mengisi Form Koreksi</h2><small>Halaman 6</small></div>
+    <table>
+      <thead><tr><th>Field</th><th>Apa yang diisi</th><th>Contoh / aturan</th></tr></thead>
+      <tbody>
+        <tr><td>Mapping tenaga</td><td>Pilih ID dan nama resmi.</td><td>Jangan pilih jika identitas masih konflik.</td></tr>
+        <tr><td>Revisi mulai / selesai</td><td>Jam sebenarnya berdasarkan bukti.</td><td>Gunakan centang Selesai hari berikutnya jika melewati pukul 00:00.</td></tr>
+        <tr><td>Sumber biaya</td><td>CKB, CAR, Agency, atau Lainnya.</td><td>Harus mengikuti keputusan pembayar.</td></tr>
+        <tr><td>Jam dibayar</td><td>Jumlah jam yang disetujui untuk dibayar.</td><td>Tidak boleh melebihi actual hours.</td></tr>
+        <tr><td>Alasan override</td><td>Wajib jika jam dibayar lebih dari 4 jam.</td><td>Misalnya penugasan khusus disetujui direksi.</td></tr>
+        <tr><td>Alasan koreksi</td><td>Mengapa raw attendance perlu direvisi.</td><td>Misalnya raw OUT kosong, memakai surat tugas.</td></tr>
+        <tr><td>Alasan lembur</td><td>Kegiatan yang menyebabkan lembur.</td><td>Misalnya membantu rumah duka direksi.</td></tr>
+        <tr><td>Referensi bukti</td><td>Nomor surat, lokasi file, atau catatan bukti.</td><td>Jangan hanya menulis "sudah dicek".</td></tr>
+      </tbody>
+    </table>
+    <div class="grid-2" style="margin-top:5mm">
+      <div class="card soft"><h3>Simpan Draft</h3><p>Gunakan bila data belum lengkap atau masih menunggu bukti. Draft belum dipakai saat generate.</p></div>
+      <div class="card success"><h3>Simpan &amp; Submit</h3><p>Gunakan bila isian dan bukti lengkap. Data langsung masuk antrean approval.</p></div>
+    </div>
+    <div class="callout warning"><strong>Contoh melewati tengah malam:</strong> jika mulai 08:00 dan selesai 00:00 hari berikutnya, centang Selesai hari berikutnya. Sistem menghitung actual 16 jam; user tetap menentukan jam dibayar dan alasan override.</div>
+    <h3>Pengecekan sebelum submit</h3>
+    <p><span class="box"></span> ID tenaga benar. &nbsp; <span class="box"></span> Tanggal dan jam benar. &nbsp; <span class="box"></span> Bukti tercatat.</p>
+    <p><span class="box"></span> Sumber biaya benar. &nbsp; <span class="box"></span> Jam dibayar disetujui. &nbsp; <span class="box"></span> Alasan override diisi bila diperlukan.</p>
+    <div class="page-footer"><span>Manual Modul Lembur Outsource</span><span>Mengisi koreksi</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>6. Approval Koreksi dan Lembur</h2><small>Halaman 7</small></div>
+    <div class="step"><div class="step-no">1</div><div><strong>Buka Outsource &gt; Approval Outsource.</strong><p>Pilih periode Mei 2026.</p></div></div>
+    <div class="step"><div class="step-no">2</div><div><strong>Buka item yang menunggu keputusan.</strong><p>Bandingkan raw, revisi, actual hours, paid hours, alasan, dan bukti.</p></div></div>
+    <div class="step"><div class="step-no">3</div><div><strong>Pilih Approve atau Reject.</strong><p>Reject wajib disertai catatan yang menjelaskan apa yang harus diperbaiki.</p></div></div>
+    <img class="screenshot" src="assets/04-approval-outsource.png" alt="Menu Approval Outsource">
+    <p class="caption">Ilustrasi 3 - Approval Outsource memisahkan paket approval dan status tiap tahap.</p>
+    <div class="callout danger"><strong>Jangan approve</strong> jika identitas konflik, jam koreksi tanpa bukti, paid hours melebihi actual, atau sumber biaya belum diputuskan.</div>
+    <div class="page-footer"><span>Manual Modul Lembur Outsource</span><span>Approval</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>7. Generate Lembur</h2><small>Halaman 8</small></div>
+    <div class="step"><div class="step-no">1</div><div><strong>Buka Outsource &gt; Payroll/Tagihan.</strong></div></div>
+    <div class="step"><div class="step-no">2</div><div><strong>Pilih periode Mei 2026.</strong></div></div>
+    <div class="step"><div class="step-no">3</div><div><strong>Pilih Generate Lembur.</strong><p>Generate hanya membaca absensi legacy approved dan koreksi staging approved.</p></div></div>
+    <img class="screenshot" style="max-height:60mm" src="assets/03-generate-lembur-payroll.png" alt="Menu Generate Lembur dan Payroll">
+    <p class="caption">Ilustrasi 4 - Tombol proses tersedia pada bagian atas halaman Payroll/Tagihan.</p>
+    <div class="grid-2" style="margin-top:4mm">
+      <div class="card success"><h3>Aman dijalankan ulang</h3><p>Generate bersifat idempotent: correction yang sama tidak membuat baris lembur ganda.</p></div>
+      <div class="card soft"><h3>Aturan otomatis</h3><p>Actual dan paid disimpan terpisah, batas regular 18 jam per minggu, excess tetap tercatat, dan gaji pokok memakai tanggal efektif.</p></div>
+    </div>
+    <div class="callout warning"><strong>Urutan wajib:</strong> setelah upload pilih Review Exception, selesaikan koreksi dan approval, lalu pilih Lanjut ke Draft Lembur dan Buat / Perbarui Draft. Baris yang belum approved tidak akan masuk sehingga selisih report tetap besar.</div>
+    <div class="callout danger"><strong>Belum gunakan Approve Semua:</strong> raw attendance lengkap masih mencatat jam kerja penuh. Sistem perlu lebih dulu membentuk segmen kandidat sebelum shift dan sesudah shift agar durasi kerja normal tidak dihitung sebagai lembur.</div>
+    <div class="page-footer"><span>Manual Modul Lembur Outsource</span><span>Generate</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>8. Membaca Laporan</h2><small>Halaman 9</small></div>
+    <img class="screenshot" src="assets/05-laporan-golden-mei-2026.png" alt="Laporan golden review Mei 2026">
+    <p class="caption">Ilustrasi 5 - Golden review workbook berstatus Snapshot tervalidasi dan mempunyai tombol Print Sesuai Excel.</p>
+    <div class="page-footer"><span>Manual Modul Lembur Outsource</span><span>Laporan</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>9. Arti Angka Report</h2><small>Halaman 10</small></div>
+    <div class="grid-3">
+      <div class="metric"><span>Lembur</span><strong>Rp75.631.875</strong></div>
+      <div class="metric"><span>Transport</span><strong>Rp900.000</strong></div>
+      <div class="metric"><span>Uang makan</span><strong>Rp1.790.000</strong></div>
+      <div class="metric"><span>Penyesuaian</span><strong>-Rp45.621</strong></div>
+      <div class="metric"><span>Diterima</span><strong>Rp78.276.254</strong></div>
+      <div class="metric"><span>CAR / CKB</span><strong>55.811.834 / 22.464.420</strong></div>
+    </div>
+    <h3>Golden report dan hasil generate berbeda fungsi</h3>
+    <table>
+      <thead><tr><th>Bagian</th><th>Arti</th></tr></thead>
+      <tbody>
+        <tr><td>Golden review workbook</td><td>Snapshot hasil review Excel yang sudah cocok terhadap 60 penerima dan 778 detail.</td></tr>
+        <tr><td>Hasil generate</td><td>Hasil yang dibentuk sistem dari absensi/koreksi approved dan master gaji.</td></tr>
+        <tr><td>Selisih</td><td>Golden dikurangi/ dibandingkan hasil generate. Selisih belum nol berarti masih ada koreksi, mapping, gaji, atau komponen manual yang belum lengkap.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warning"><strong>Contoh pada layar:</strong> Baris lembur 0 dan selisih -778 bukan berarti golden report rusak. Itu berarti koreksi operasional Mei belum seluruhnya disetujui dan di-generate.</div>
+    <div class="card warning">
+      <h3>Exception Rp573.064</h3>
+      <p>Nilai Ronald Juliansya P sudah masuk total diterima, tetapi belum dialokasikan ke CAR/CKB pada baris penerima. Sistem sengaja tidak membagi otomatis. User harus memberi keputusan tertulis.</p>
+    </div>
+    <h3>Kapan report boleh dianggap final?</h3>
+    <p><span class="box"></span> Selisih detail sudah nol atau seluruh selisih memiliki exception approved.</p>
+    <p><span class="box"></span> Total lembur, makan, transport, adjustment, diterima, CAR, dan CKB sesuai keputusan.</p>
+    <p><span class="box"></span> Reviewer dan approver sudah tercatat.</p>
+    <div class="page-footer"><span>Manual Modul Lembur Outsource</span><span>Arti report</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>10. Print dan Arsip</h2><small>Halaman 11</small></div>
+    <div class="step"><div class="step-no">1</div><div><strong>Buka Outsource &gt; Laporan Outsource.</strong></div></div>
+    <div class="step"><div class="step-no">2</div><div><strong>Pilih Mei 2026.</strong><p>Pastikan badge Snapshot tervalidasi muncul.</p></div></div>
+    <div class="step"><div class="step-no">3</div><div><strong>Pilih Print Sesuai Excel.</strong><p>Tombol ini mencetak seluruh rekap penerima dan 778 detail sumber.</p></div></div>
+    <div class="step"><div class="step-no">4</div><div><strong>Pilih printer atau Save as PDF.</strong><p>Gunakan nama file yang mencantumkan periode dan status review.</p></div></div>
+    <img class="screenshot" src="assets/06-detail-report-mei-2026.png" alt="Detail report lembur Mei 2026">
+    <p class="caption">Ilustrasi 6 - Rekap penerima dan detail dapat dilihat sebelum print. Nomor rekening tidak ditampilkan pada grid depan.</p>
+    <div class="callout"><strong>Nama file yang disarankan:</strong> Lembur-Outsource-2026-05-VALIDATED.pdf. Jika masih ada keputusan terbuka, gunakan akhiran DRAFT-REVIEW.</div>
+    <div class="page-footer"><span>Manual Modul Lembur Outsource</span><span>Print</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>11. Masalah Umum</h2><small>Halaman 12</small></div>
+    <table>
+      <thead><tr><th>Masalah</th><th>Penyebab umum</th><th>Solusi</th></tr></thead>
+      <tbody>
+        <tr><td>Data periode kosong</td><td>Periode yang dipilih salah atau halaman belum refresh.</td><td>Pilih bulan yang benar lalu tekan Refresh.</td></tr>
+        <tr><td>Koreksi tidak ikut generate</td><td>Status masih draft, submitted, atau rejected.</td><td>Selesaikan approval hingga status approved.</td></tr>
+        <tr><td>Jam dibayar ditolak</td><td>Lebih besar dari actual hours atau override &gt;4 jam tanpa alasan.</td><td>Periksa waktu revisi, paid hours, dan alasan override.</td></tr>
+        <tr><td>Nama tenaga salah</td><td>Mapping dipilih berdasarkan kemiripan nama.</td><td>Batalkan draft/reject, lalu mapping memakai ID resmi.</td></tr>
+        <tr><td>Selisih report belum nol</td><td>Koreksi/mapping/gaji/komponen manual belum lengkap.</td><td>Baca nilai selisih dan daftar exception; jangan mengubah golden total.</td></tr>
+        <tr><td>Print tidak terbuka</td><td>Popup browser diblokir.</td><td>Izinkan popup untuk alamat aplikasi, lalu klik kembali.</td></tr>
+      </tbody>
+    </table>
+    <h3>Checklist bantuan sebelum melapor ke admin sistem</h3>
+    <p><span class="box"></span> Catat menu dan periode. &nbsp; <span class="box"></span> Catat ID tenaga/tanggal. &nbsp; <span class="box"></span> Ambil screenshot pesan.</p>
+    <p><span class="box"></span> Jangan mengirim password. &nbsp; <span class="box"></span> Jangan menghapus raw attendance. &nbsp; <span class="box"></span> Sertakan waktu kejadian.</p>
+    <div class="card soft" style="margin-top:8mm">
+      <h3>Ringkasan satu menit</h3>
+      <p><strong>Absensi:</strong> cari exception dan buat koreksi berdasarkan bukti.</p>
+      <p><strong>Approval:</strong> pastikan identitas, actual, paid, alasan, dan pembayar benar.</p>
+      <p><strong>Generate:</strong> jalankan setelah koreksi approved; aman diulang.</p>
+      <p><strong>Laporan:</strong> bandingkan dengan golden, selesaikan exception, lalu Print Sesuai Excel.</p>
+    </div>
+    <div class="callout danger"><strong>Jika ragu, berhenti di Draft.</strong> Draft yang menunggu bukti lebih aman daripada approval dengan data tebakan.</div>
+    <div class="page-footer"><span>Manual Modul Lembur Outsource</span><span>Bantuan</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>12. Master Hari Libur Indonesia</h2><small>Halaman 13</small></div>
+    <div class="step"><div class="step-no">1</div><div><strong>Buka Outsource &gt; Aturan Lembur.</strong><p>Gulir ke bagian Master Hari Libur / Kalender Indonesia 2026.</p></div></div>
+    <div class="step"><div class="step-no">2</div><div><strong>Periksa status Berlaku untuk lembur.</strong><p>Hari libur nasional aktif secara default. Cuti bersama dicatat, tetapi tidak aktif otomatis untuk perusahaan swasta.</p></div></div>
+    <div class="step"><div class="step-no">3</div><div><strong>Aktifkan cuti bersama hanya berdasarkan kebijakan perusahaan.</strong><p>Perubahan status memengaruhi multiplier hari libur pada generate berikutnya.</p></div></div>
+    <div class="grid-2" style="margin-top:5mm">
+      <div class="card success"><h3>17 hari libur nasional</h3><p>Aktif untuk perhitungan lembur secara default sesuai kalender nasional 2026.</p></div>
+      <div class="card warning"><h3>8 hari cuti bersama</h3><p>Tersimpan sebagai referensi, tetapi nonaktif sampai perusahaan menetapkannya berlaku.</p></div>
+    </div>
+    <h3>Tanggal yang berpengaruh pada data Mei 2026</h3>
+    <table>
+      <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td>1 Mei 2026</td><td>Hari Buruh Internasional</td><td><span class="badge green">Aktif</span></td></tr>
+        <tr><td>14 Mei 2026</td><td>Kenaikan Yesus Kristus</td><td><span class="badge green">Aktif</span></td></tr>
+        <tr><td>15 Mei 2026</td><td>Cuti Bersama Kenaikan Yesus Kristus</td><td><span class="badge amber">Opsional</span></td></tr>
+        <tr><td>27 Mei 2026</td><td>Hari Raya Idul Adha 1447 H</td><td><span class="badge green">Aktif</span></td></tr>
+        <tr><td>28 Mei 2026</td><td>Cuti Bersama Hari Raya Idul Adha 1447 H</td><td><span class="badge amber">Opsional</span></td></tr>
+        <tr><td>31 Mei 2026</td><td>Hari Raya Waisak 2570 BE</td><td><span class="badge green">Aktif</span></td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>Sumber resmi:</strong> SKB 3 Menteri Nomor 1497 Tahun 2025, Nomor 2 Tahun 2025, dan Nomor 5 Tahun 2025. Untuk perusahaan swasta, cuti bersama bersifat fakultatif sehingga keputusan perusahaan tetap diperlukan.</div>
+    <div class="callout warning"><strong>Catatan akhir pekan:</strong> Sabtu dan Minggu tetap dikenali otomatis sebagai hari libur oleh mesin perhitungan, terpisah dari daftar tanggal resmi di master.</div>
+    <div class="page-footer"><span>Manual Modul Lembur Outsource</span><span>Kalender Indonesia 2026</span></div>
+  </section>
+</body>
+</html>

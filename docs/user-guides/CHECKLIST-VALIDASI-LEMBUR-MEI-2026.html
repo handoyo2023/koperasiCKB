@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Checklist Validasi Lembur Mei 2026</title>
+  <link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+  <section class="page cover">
+    <p class="eyebrow">Koperasi CKB - Outsource</p>
+    <h1>Checklist Pengecekan Data Lembur Mei 2026</h1>
+    <p class="lead">Panduan sederhana untuk memastikan nama, jam lembur, alasan koreksi, sumber biaya, dan nilai pembayaran sudah benar sebelum dipakai sebagai data final.</p>
+    <div class="meta">
+      <strong>Untuk user operasional dan reviewer</strong>
+      Periode data: Mei 2026<br>
+      Dokumen kerja internal - versi 2, 14 Juli 2026
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>Cara Mengisi</h2><small>Halaman 2</small></div>
+    <div class="grid-2">
+      <div class="card soft">
+        <h3>Tujuan pengecekan</h3>
+        <p>Dokumen ini bukan meminta user menghitung ulang rumus Excel. User cukup memastikan data yang dikenali: siapa orangnya, jam yang benar, alasan lembur, bukti, dan pihak pembayar.</p>
+      </div>
+      <div class="card warning">
+        <h3>Aturan paling penting</h3>
+        <p>Jangan menebak nama, jam, atau sumber biaya. Jika belum yakin, pilih <strong>Belum Tahu</strong> dan tulis siapa yang perlu dikonfirmasi.</p>
+      </div>
+    </div>
+    <h3>Pilihan jawaban untuk setiap poin</h3>
+    <table>
+      <thead><tr><th>Pilihan</th><th>Kapan digunakan</th><th>Tindakan berikutnya</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge green">Sesuai</span></td><td>Data pada sistem/Excel memang benar dan ada dasar pengecekannya.</td><td>Tulis nama pemeriksa dan bukti bila tersedia.</td></tr>
+        <tr><td><span class="badge red">Perlu Koreksi</span></td><td>Ada nama, ID, jam, nominal, atau pembayar yang salah.</td><td>Tulis nilai yang benar dan referensi bukti.</td></tr>
+        <tr><td><span class="badge amber">Belum Tahu</span></td><td>Belum ada bukti atau perlu tanya atasan/unit lain.</td><td>Jangan diubah dulu. Tulis pihak yang akan dikonfirmasi.</td></tr>
+      </tbody>
+    </table>
+    <h3>Peta file sumber</h3>
+    <table class="compact">
+      <thead><tr><th>Jenis pengecekan</th><th>File workbook yang dibuka</th><th>Sheet utama</th></tr></thead>
+      <tbody>
+        <tr><td>Identitas, detail dan nilai lembur</td><td><strong>LEMBUR 05-MEI 2026 PT CKB DM ke P Handoyo.xlsx</strong></td><td>RINCIAN&nbsp; LMBR OUTSOU CAR, RINCIAN&nbsp; LEMBUR&nbsp; CKB -DM, dan REKAP CKB-DM DATA ASLI</td></tr>
+        <tr><td>Missing IN / OUT</td><td><strong>Absensi Outsource Mei 2026 (1).xlsx</strong></td><td>Sheet1 (2)</td></tr>
+      </tbody>
+    </table>
+    <h3>Angka kontrol hasil review workbook</h3>
+    <div class="grid-3">
+      <div class="metric"><span>Penerima</span><strong>60</strong></div>
+      <div class="metric"><span>Detail lembur</span><strong>778</strong></div>
+      <div class="metric"><span>Total diterima</span><strong>Rp78.276.254</strong></div>
+      <div class="metric"><span>Dibayar CAR</span><strong>Rp55.811.834</strong></div>
+      <div class="metric"><span>Beban CKB</span><strong>Rp22.464.420</strong></div>
+      <div class="metric"><span>Exception absensi</span><strong>175</strong></div>
+    </div>
+    <div class="page-footer"><span>Checklist Validasi Lembur Mei 2026</span><span>Koperasi CKB</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>A. Konfirmasi Identitas Material</h2><small>Halaman 3</small></div>
+    <div class="callout"><strong>File workbook:</strong> LEMBUR 05-MEI 2026 PT CKB DM ke P Handoyo.xlsx<br><strong>Sheet:</strong> RINCIAN&nbsp; LMBR OUTSOU CAR</div>
+    <p>Empat blok berikut memakai ID yang sama untuk nama berbeda. Kesalahan pada bagian ini dapat memindahkan hak pembayaran ke orang lain.</p>
+    <table>
+      <thead><tr><th>ID</th><th>Lokasi persis pada sheet</th><th>Nilai blok</th><th>Keputusan user</th></tr></thead>
+      <tbody>
+        <tr><td><strong>80248</strong></td><td>row 313 = SYARIFUDIN<br>row 314 = ID 80248<br>row 348 = total blok</td><td class="num">Rp3.028.439</td><td><span class="box"></span>Sesuai <span class="box"></span>Koreksi <span class="box"></span>Belum tahu</td></tr>
+        <tr><td><strong>80248</strong></td><td>row 421 = TUGIYONO<br>row 422 = ID 80248<br>row 459 = total blok</td><td class="num">Rp3.884.306</td><td><span class="box"></span>Sesuai <span class="box"></span>Koreksi <span class="box"></span>Belum tahu</td></tr>
+        <tr><td><strong>80231</strong></td><td>row 672 = ALDO FAHREZI<br>row 673 = ID 80231<br>row 687 = total blok</td><td class="num">Rp790.000</td><td><span class="box"></span>Sesuai <span class="box"></span>Koreksi <span class="box"></span>Belum tahu</td></tr>
+        <tr><td><strong>80231</strong></td><td>row 690 = GHIBRAN ARYASENA AVIYANTO<br>row 691 = ID 80231<br>row 703 = total blok</td><td class="num">Rp135.000</td><td><span class="box"></span>Sesuai <span class="box"></span>Koreksi <span class="box"></span>Belum tahu</td></tr>
+      </tbody>
+    </table>
+    <h3>ID lembur tidak ditemukan pada raw attendance Mei</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Nama di workbook lembur</th><th>Sheet dan row persis</th><th>Apa yang perlu dijawab</th></tr></thead>
+      <tbody>
+        <tr><td>80212</td><td>RIZKI RAMADHAN</td><td>RINCIAN&nbsp; LEMBUR&nbsp; CKB -DM<br>nama row 393, ID row 394</td><td>Sumber absensi lain, salah periode, atau ID salah?</td></tr>
+        <tr><td>80237</td><td>MUHAMMAD AKBAR</td><td>RINCIAN&nbsp; LMBR OUTSOU CAR<br>nama row 231, ID row 232</td><td>Sumber absensi lain, salah periode, atau ID salah?</td></tr>
+        <tr><td>80246</td><td>JAYA</td><td>RINCIAN&nbsp; LEMBUR&nbsp; CKB -DM<br>nama row 430, ID row 432</td><td>Sumber absensi lain, salah periode, atau ID salah?</td></tr>
+      </tbody>
+    </table>
+    <div class="card soft">
+      <h3>Jawaban / bukti identitas</h3>
+      <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+    </div>
+    <div class="page-footer"><span>Checklist Validasi Lembur Mei 2026</span><span>Identitas material</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>B. Absensi Tidak Lengkap</h2><small>Halaman 4</small></div>
+    <div class="callout"><strong>File workbook:</strong> Absensi Outsource Mei 2026 (1).xlsx<br><strong>Sheet:</strong> Sheet1 (2)<br><strong>Cara mencari:</strong> buka sheet tersebut, lalu gunakan kotak Name/Go To Excel untuk menuju nomor row pada tabel.</div>
+    <p>Terdapat <strong>82 row material</strong> pada 14 ID. Material berarti tanggal tersebut dipakai pada lembur yang dibayar. User perlu memastikan waktu revisi dan sumber buktinya.</p>
+    <table class="compact">
+      <thead><tr><th>ID</th><th>Yang hilang</th><th>Row absensi yang perlu dicek</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>80009</td><td>IN</td><td>95</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80088</td><td>OUT</td><td>250</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80108</td><td>IN</td><td>297</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80112</td><td>OUT / IN</td><td>OUT: 316, 318-320, 322, 326; IN: 323, 328</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80114</td><td>IN</td><td>344, 345, 351, 352, 355-357</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80118</td><td>OUT / IN</td><td>OUT: 358, 361, 364, 367; IN: 359, 360, 362, 363, 365, 366, 368</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80121</td><td>IN</td><td>374</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80176</td><td>OUT</td><td>558, 563</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80239</td><td>OUT</td><td>1049, 1057</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80247</td><td>OUT / IN</td><td>OUT: 1131-1135, 1137-1138, 1140-1144; IN: 1136, 1139</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80248</td><td>OUT / IN</td><td>OUT: 1146-1150, 1152-1155, 1157; IN: 1151</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80249</td><td>OUT</td><td>1159, 1160, 1162, 1163, 1165-1167, 1169, 1171</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80251</td><td>OUT</td><td>1172-1184</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+        <tr><td>80257</td><td>OUT</td><td>1281</td><td><span class="box"></span>S <span class="box"></span>K <span class="box"></span>BT</td></tr>
+      </tbody>
+    </table>
+    <p class="mini"><strong>Singkatan:</strong> S = Sesuai, K = Perlu Koreksi, BT = Belum Tahu.</p>
+    <div class="callout"><strong>Bukti yang disarankan:</strong> surat tugas, pesan/approval atasan, log kendaraan, buku security, jadwal kerja, atau sumber resmi lain yang menyebut tanggal dan jam.</div>
+    <div class="page-footer"><span>Checklist Validasi Lembur Mei 2026</span><span>82 row material</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>C. Nilai dan Sumber Pembayaran</h2><small>Halaman 5</small></div>
+    <div class="callout"><strong>File workbook:</strong> LEMBUR 05-MEI 2026 PT CKB DM ke P Handoyo.xlsx<br><strong>Sheet:</strong> REKAP CKB-DM DATA ASLI<br><strong>Lokasi:</strong> row 32 = RONALD JULIANSYA P; cek kolom Diterima, CAR, dan CKB pada row yang sama.</div>
+    <div class="card warning">
+      <h3>Konfirmasi wajib: Ronald Juliansya P</h3>
+      <p>Row rekap 32 memiliki total diterima <strong>Rp573.064</strong>, tetapi kolom CAR dan CKB kosong.</p>
+      <div class="checkline"><span><i class="box"></i>Dibayar CAR</span><span><i class="box"></i>Beban CKB</span><span><i class="box"></i>Dibagi CAR/CKB</span><span><i class="box"></i>Lainnya</span><span><i class="box"></i>Belum tahu</span></div>
+      <p style="margin-top:4mm"><strong>Nilai pembagian yang benar:</strong></p>
+      <div class="grid-2"><div>CAR: Rp<div class="write-line"></div></div><div>CKB: Rp<div class="write-line"></div></div></div>
+      <p style="margin-top:4mm"><strong>Dasar keputusan / bukti:</strong></p><div class="write-line"></div><div class="write-line"></div>
+    </div>
+    <h3>Komponen manual yang perlu dicek</h3>
+    <table>
+      <thead><tr><th>Komponen</th><th>Pertanyaan untuk user</th><th>Keputusan</th></tr></thead>
+      <tbody>
+        <tr><td>Uang makan</td><td>Apakah diberikan berdasarkan jam, hari, atau keputusan manual? Berapa nilai per kejadian?</td><td><span class="box"></span>Sesuai <span class="box"></span>Koreksi <span class="box"></span>Belum tahu</td></tr>
+        <tr><td>Transport</td><td>Apakah semua penerima memenuhi syarat transport? Apakah berbeda untuk CAR dan CKB?</td><td><span class="box"></span>Sesuai <span class="box"></span>Koreksi <span class="box"></span>Belum tahu</td></tr>
+        <tr><td>Adjustment</td><td>Apa alasan penyesuaian -Rp45.621? Siapa yang menyetujui?</td><td><span class="box"></span>Sesuai <span class="box"></span>Koreksi <span class="box"></span>Belum tahu</td></tr>
+        <tr><td>Jam di atas 4 jam</td><td>Apakah actual hours, jam dibayar, alasan khusus, dan approver sudah benar?</td><td><span class="box"></span>Sesuai <span class="box"></span>Koreksi <span class="box"></span>Belum tahu</td></tr>
+      </tbody>
+    </table>
+    <h3>Catatan keputusan nilai</h3>
+    <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+    <div class="page-footer"><span>Checklist Validasi Lembur Mei 2026</span><span>Nilai dan alokasi</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>D. Variasi Nama dan Catatan Workbook</h2><small>Halaman 6</small></div>
+    <div class="callout"><strong>File identitas:</strong> LEMBUR 05-MEI 2026 PT CKB DM ke P Handoyo.xlsx. Cocokkan nama pada sheet rincian dengan ID resmi master tenaga; jangan menetapkan nama hanya dari urutan row.</div>
+    <p>Pasangan berikut kemungkinan orang yang sama karena ID konsisten, tetapi nama resmi tetap perlu dipilih untuk master tenaga.</p>
+    <table>
+      <thead><tr><th>ID</th><th>Variasi nama</th><th>Nama resmi yang dipilih</th></tr></thead>
+      <tbody>
+        <tr><td>80001</td><td>FATURRAHMAN / FATHURROHMAN</td><td></td></tr>
+        <tr><td>80132</td><td>IFNI RAHMA / IFNI RAHMA YANTI</td><td></td></tr>
+        <tr><td>80145</td><td>ZAQIYAH / ZAQIYATUN ZAQIYAH</td><td></td></tr>
+        <tr><td>80176</td><td>GUGUN / GUGUN GUMELAR</td><td></td></tr>
+        <tr><td>80209</td><td>ANY RIZKYANA / ANI RIZKYANA</td><td></td></tr>
+        <tr><td>80258</td><td>M SAHRIL RAMADHAN / M SAHRIL</td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="grid-2" style="margin-top:5mm">
+      <div class="card warning">
+        <h3>Formula #REF!</h3>
+        <p><strong>File:</strong> LEMBUR 05-MEI 2026 PT CKB DM ke P Handoyo.xlsx<br><strong>Sheet:</strong> RINCIAN&nbsp; LMBR OUTSOU CAR<br><strong>Cell:</strong> S776. Lokasinya berada pada blok historis Maret dan tidak mengubah total Mei. Pilih keputusan:</p>
+        <div class="checkline"><span><i class="box"></i>Keluarkan blok lama</span><span><i class="box"></i>Perbaiki formula</span><span><i class="box"></i>Simpan sebagai arsip</span></div>
+      </div>
+      <div class="card soft">
+        <h3>37 detail belum mapping pasti</h3>
+        <p>ID sumber kosong atau konflik. Sistem menyimpan sheet dan row agar dapat ditelusuri, tetapi tidak menebak berdasarkan nama.</p>
+        <div class="checkline"><span><i class="box"></i>Sudah direview</span><span><i class="box"></i>Perlu daftar lanjutan</span></div>
+      </div>
+    </div>
+    <h3>Catatan nama / mapping</h3>
+    <div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div>
+    <div class="page-footer"><span>Checklist Validasi Lembur Mei 2026</span><span>Nama dan workbook</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>E. Contoh Layar Pengecekan</h2><small>Halaman 7</small></div>
+    <img class="screenshot" src="assets/01-absensi-staging-mei-2026.png" alt="Layar staging absensi Mei 2026">
+    <p class="caption">Pilih periode Mei 2026. Angka kontrol staging: Raw 1.340, Lengkap 1.165, Exception 175, Missing IN 44, Missing OUT 131, Unmapped 0.</p>
+    <div class="callout warning"><strong>Yang diperiksa user:</strong> gunakan filter Semua exception, cari ID/tanggal, lalu pilih Buat Koreksi. Jangan mengubah file raw sebagai cara menyelesaikan exception.</div>
+    <div class="page-footer"><span>Checklist Validasi Lembur Mei 2026</span><span>Layar Absensi</span></div>
+  </section>
+
+  <section class="page">
+    <div class="page-head"><h2>F. Persetujuan Hasil Pengecekan</h2><small>Halaman 8</small></div>
+    <div class="card success">
+      <h3>Checklist selesai jika</h3>
+      <p><span class="box"></span> Konflik ID material sudah diputuskan.</p>
+      <p><span class="box"></span> Tiga ID tanpa raw attendance sudah memiliki penjelasan.</p>
+      <p><span class="box"></span> 82 row material sudah memiliki waktu benar atau status menunggu bukti.</p>
+      <p><span class="box"></span> Alokasi Rp573.064 sudah diputuskan.</p>
+      <p><span class="box"></span> Nama resmi dan salary base periode Mei sudah dikonfirmasi.</p>
+      <p><span class="box"></span> Komponen makan, transport, adjustment, dan pembayar sudah disetujui.</p>
+    </div>
+    <h3>Ringkasan keputusan</h3>
+    <table>
+      <thead><tr><th>Hasil</th><th>Jumlah</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td>Sesuai</td><td></td><td></td></tr>
+        <tr><td>Perlu koreksi</td><td></td><td></td></tr>
+        <tr><td>Belum tahu / menunggu bukti</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <h3>Pengesahan</h3>
+    <div class="grid-3">
+      <div class="card"><strong>Diperiksa oleh</strong><div class="write-line"></div><p class="mini">Nama / tanggal</p><div style="height:18mm"></div><div class="write-line"></div><p class="mini">Tanda tangan</p></div>
+      <div class="card"><strong>Dikonfirmasi atasan</strong><div class="write-line"></div><p class="mini">Nama / tanggal</p><div style="height:18mm"></div><div class="write-line"></div><p class="mini">Tanda tangan</p></div>
+      <div class="card"><strong>Diposting sistem oleh</strong><div class="write-line"></div><p class="mini">Nama / tanggal</p><div style="height:18mm"></div><div class="write-line"></div><p class="mini">Tanda tangan</p></div>
+    </div>
+    <div class="callout danger"><strong>Jangan finalisasi generate operasional</strong> jika poin material masih dipilih Belum Tahu tanpa catatan tindak lanjut.</div>
+    <div class="page-footer"><span>Checklist Validasi Lembur Mei 2026</span><span>Persetujuan</span></div>
+  </section>
+</body>
+</html>

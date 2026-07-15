@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "CKB2026 Member",
+    "slug": "ckb2026-member",
+    "version": "1.0.0",
+    "scheme": "ckbmember",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.koperasickb.member",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Aplikasi membutuhkan akses galeri untuk upload bukti transfer pesanan anggota.",
+          "cameraPermission": "Aplikasi membutuhkan akses kamera untuk mengambil bukti transfer pesanan anggota.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "buildProfile": "local"
+    }
+  }
+}
